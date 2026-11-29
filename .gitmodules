@@ -1,0 +1,24 @@
+[submodule "external/installation/json"]
+	path = external/installation/json
+	url = https://github.com/hubartstephane/json.git
+[submodule "installation/glfw"]
+	path = installation/glfw
+	url = https://github.com/hubartstephane/glfw.git
+[submodule "installation/assimp"]
+	path = installation/assimp
+	url = https://github.com/hubartstephane/assimp.git
+[submodule "installation/tinyxml2"]
+	path = installation/tinyxml2
+	url = https://github.com/hubartstephane/tinyxml2.git
+[submodule "installation/freetype2"]
+	path = installation/freetype2
+	url = https://github.com/hubartstephane/freetype2.git
+[submodule "installation/glm"]
+	path = installation/glm
+	url = https://github.com/hubartstephane/glm.git
+[submodule "installation/imgui"]
+	path = installation/imgui
+	url = https://github.com/hubartstephane/imgui.git
+[submodule "installation/implot"]
+	path = installation/implot
+	url = https://github.com/hubartstephane/implot.git
