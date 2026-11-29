@@ -9,7 +9,7 @@
 SCRIPT=$(readlink -f "$0")
 SCRIPT_PATH=$(dirname $SCRIPT)
 
-. $SCRIPT_PATH/install_scripts/install-extra-tools.bsh
+. $SCRIPT_PATH/build_scripts/build-extra-tools.bsh
 
 ShowPaths
 
