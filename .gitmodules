@@ -1,5 +1,5 @@
 [submodule "external/installation/json"]
-	path = external/installation/json
+	path = installation/json
 	url = https://github.com/hubartstephane/json.git
 [submodule "installation/glfw"]
 	path = installation/glfw
