@@ -153,7 +153,7 @@ if [ $INSTALL_PREMAKE -gt 0 ] ; then
     PREMAKE5_URL=https://github.com/premake/premake-core/releases/download/v5.0.0-beta8/premake-5.0.0-beta8-windows.zip
 	curl -L $PREMAKE5_URL --output $BASE_INSTALL_PATH/premake5.zip  --ssl-no-revoke
 	mkdir -p $BASE_INSTALL_PATH/premake5_tmp
-	gunzip --stdout $BASE_INSTALL_PATH/premake5.zip > $BASE_INSTALL_PATH/../build_tools/premake5.exe
+	gunzip --stdout $BASE_INSTALL_PATH/premake5.zip > $BASE_INSTALL_PATH/../../build_tools/premake5.exe
 	rm -fr $BASE_INSTALL_PATH/premake5_tmp
 	rm -fr $BASE_INSTALL_PATH/premake5.zip
 
