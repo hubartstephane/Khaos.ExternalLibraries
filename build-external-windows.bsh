@@ -1,7 +1,5 @@
 #! /usr/bin/env bash
 
-# This script compiles and installs most libraries into "external" directory
-
 ###########################################################################
 # Initialization
 ###########################################################################
@@ -9,19 +7,9 @@
 SCRIPT=$(readlink -f "$0")
 SCRIPT_PATH=$(dirname $SCRIPT)
 
-. $SCRIPT_PATH/build_scripts/build-extra-tools.bsh
+. $SCRIPT_PATH/build_scripts/build-external-tools.bsh
 
 ShowPaths
-
-###########################################################################
-# Initial Clean
-###########################################################################
-
-Title "Initial Clean" 
-
-# (re)create the build directory
-rm -fr $BASE_BUILD_PATH 
-mkdir -p $BASE_BUILD_PATH
 
 ###########################################################################
 # Configuration of wanted operations
@@ -32,9 +20,17 @@ INSTALL_GENERIC_LIBS=1
 INSTALL_ZLIB=1
 INSTALL_FREETYPE2=1
 INSTALL_BOOST=1
-INSTALL_PREMAKE=1
 FINAL_CLEAN=1
 
+###########################################################################
+# Initial Clean
+###########################################################################
+
+Title "Initial Clean" 
+
+# (re)create the build directory
+rm -fr $BASE_BUILD_PATH 
+mkdir -p $BASE_BUILD_PATH
 
 ###########################################################################
 # Unzip libraries
@@ -114,7 +110,6 @@ if [ $INSTALL_FREETYPE2 -gt 0 ] ; then
 
 	rm -fr $EXTERNAL_PATH/freetype2
 
-
 	EXTRA_DEBUG_PARAMS='-DZLIB_LIBRARY=zlibstaticd -DZLIB_INCLUDE_DIR=$BASE_INSTALL_PATH/zlib-1.3/Debug/include'
 	EXTRA_RELEASE_PARAMS='-DZLIB_LIBRARY=zlibstatic -DZLIB_INCLUDE_DIR=$BASE_INSTALL_PATH/zlib-1.3/Release/include'
 	BuildCMakeLibrary "freetype2" '$EXTRA_DEBUG_PARAMS' '$EXTRA_RELEASE_PARAMS'
@@ -141,22 +136,6 @@ if [ $INSTALL_BOOST -gt 0 ] ; then
 	$BASE_BUILD_PATH/boost_1_88_0/b2
 	$BASE_BUILD_PATH/boost_1_88_0/b2 install --prefix=$BASE_INSTALL_PATH/boost_1_88_0
 	cd -
-fi
-
-###########################################################################
-# Premake
-###########################################################################
-
-if [ $INSTALL_PREMAKE -gt 0 ] ; then
-
-	Title "Build Premake5"
-    PREMAKE5_URL=https://github.com/premake/premake-core/releases/download/v5.0.0-beta8/premake-5.0.0-beta8-windows.zip
-	curl -L $PREMAKE5_URL --output $BASE_INSTALL_PATH/premake5.zip  --ssl-no-revoke
-	mkdir -p $BASE_INSTALL_PATH/premake5_tmp
-	gunzip --stdout $BASE_INSTALL_PATH/premake5.zip > $BASE_INSTALL_PATH/../../build_tools/premake5.exe
-	rm -fr $BASE_INSTALL_PATH/premake5_tmp
-	rm -fr $BASE_INSTALL_PATH/premake5.zip
-
 fi
 
 ###########################################################################
