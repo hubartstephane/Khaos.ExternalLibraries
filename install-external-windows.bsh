@@ -7,7 +7,7 @@
 SCRIPT=$(readlink -f "$0")
 SCRIPT_PATH=$(dirname $SCRIPT)
 
-. $SCRIPT_PATH/build_scripts/build-external-tools.bsh
+. $SCRIPT_PATH/build_scripts/install-external-tools.bsh
 
 ShowPaths
 
@@ -40,16 +40,20 @@ if [ $UNZIP_FILES -gt 0 ] ; then
 
 	Title "Unzip Files"
 
-	for FILE in FreeImage glew-2.2.0 irrKlang-64bit-1.6.0 lua-5.4.2 MSVC_Redist
+	#for FILE in FreeImage glew-2.2.0 irrKlang-64bit-1.6.0 lua-5.4.2 MSVC_Redist
+
+	for FILE in FreeImage irrKlang-64bit-1.6.0 lua-5.4.2 MSVC_Redist
 	do
 		rm -fr $EXTERNAL_PATH/$FILE
 	done
 
 	unzip $INSTALLATION_PATH/FreeImage3180Win32Win64.zip -d $BASE_INSTALL_PATH
-	unzip $INSTALLATION_PATH/glew-2.2.0-win32.zip -d $BASE_INSTALL_PATH
 	unzip $INSTALLATION_PATH/irrKlang-64bit-1.6.0.zip -d $BASE_INSTALL_PATH
 	unzip $INSTALLATION_PATH/lua-5.4.2_Win64_vc16_lib.zip -d $BASE_INSTALL_PATH/lua-5.4.2
 	unzip $INSTALLATION_PATH/MSVC_Redist.zip -d $BASE_INSTALL_PATH
+
+
+	#unzip $INSTALLATION_PATH/glew-2.2.0-win32.zip -d $BASE_INSTALL_PATH
 	
 fi
 
@@ -62,7 +66,8 @@ fi
 
 if [ $INSTALL_GENERIC_LIBS -gt 0 ] ; then
 
-	for LIBRARY in assimp glm json tinyxml2 glfw imgui implot
+	#for LIBRARY in assimp glm json tinyxml2 glfw imgui implot
+	for LIBRARY in assimp glm json tinyxml2 glfw
 	do
 	 
 		Title "Build $LIBRARY"
