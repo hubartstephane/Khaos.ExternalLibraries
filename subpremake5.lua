@@ -1,6 +1,8 @@
 -- =============================================================================
--- ROOT_PATH/external
+-- ROOT_PATH/code/external
 -- =============================================================================
+
+local EXTERNAL_PATH = path.join(ROOT_PATH, "code", "external", "build")
 
 local WINDOWS = (os.target() == "windows")
 local LINUX = (os.target() == "linux")
@@ -18,55 +20,59 @@ end
 -- GLM
 --------------------------------------------------------------------
 
+local lib_glm = {}
 if WINDOWS then
-	GLM_PATH = "glm"
-	GLM_INC_PATH = MakePathPerConfig("include")
+	lib_glm.PATH = "glm"
+	lib_glm.INC_PATH = MakePathPerConfig("include")
 end
-build:DeclareExternalLib("GLM")
+build:DeclareExternalLib("GLM", lib_glm, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- TINYXML2
 --------------------------------------------------------------------
 
+local lib_tiny_xml2 = {}
 if WINDOWS then
-	TINYXML2_PATH = "tinyxml2"
-	TINYXML2_INC_PATH = MakePathPerConfig("include")
-	TINYXML2_LIB_PATH = MakePathPerConfig("lib")
-	TINYXML2_LIB_NAME = "tinyxml2.lib"
+	lib_tiny_xml2.PATH = "tinyxml2"
+	lib_tiny_xml2.INC_PATH = MakePathPerConfig("include")
+	lib_tiny_xml2.LIB_NAME = "tinyxml2.lib"
+	lib_tiny_xml2.LIB_PATH = MakePathPerConfig("lib")
 end
 if LINUX then
-	TINYXML2_LIB_NAME = "tinyxml2"
+	lib_tiny_xml2.LIB_NAME = "tinyxml2"
 end
-build:DeclareExternalLib("TINYXML2")
+build:DeclareExternalLib("TINYXML2", lib_tiny_xml2, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- JSON
 --------------------------------------------------------------------
 
+local lib_json = {}
 if WINDOWS then
-	JSON_PATH     = "json"
-	JSON_INC_PATH = MakePathPerConfig(path.join("include"))
+	lib_json.PATH     = "json"
+	lib_json.INC_PATH = MakePathPerConfig(path.join("include"))
 end
 if LINUX then
-	JSON_BASE_PATH = path.join("/","usr", "include")
-	JSON_INC_PATH = "nlohmann"
+	lib_json.BASE_PATH = path.join("/","usr", "include")
+	lib_json.INC_PATH = "nlohmann"
 end
-build:DeclareExternalLib("JSON")
+build:DeclareExternalLib("JSON", lib_json, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- GLFW
 --------------------------------------------------------------------
 
+local lib_glfw = {}
 if WINDOWS then
-	GLFW_PATH = "glfw"
-	GLFW_INC_PATH = MakePathPerConfig("include")
-	GLFW_LIB_PATH = MakePathPerConfig("lib")
-	GLFW_LIB_NAME = "glfw3.lib"
+	lib_glfw.PATH = "glfw"
+	lib_glfw.INC_PATH = MakePathPerConfig("include")
+	lib_glfw.LIB_PATH = MakePathPerConfig("lib")
+	lib_glfw.LIB_NAME = "glfw3.lib"
 end
 if LINUX then
-	GLFW_LIB_NAME = "glfw"
+	lib_glfw.LIB_NAME = "glfw"
 end
-build:DeclareExternalLib("GLFW")
+build:DeclareExternalLib("GLFW", lib_glfw, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- OPENGL
@@ -74,15 +80,16 @@ build:DeclareExternalLib("GLFW")
 
 --[[
 
+local lib_opengl = {}
 if WINDOWS then
-	OPENGL_PATH = "openGL"
-	OPENGL_INC_PATH = ""
-	OPENGL_LIB_NAME = "OpenGL32"
+	lib_opengl.PATH = "openGL"
+	lib_opengl.INC_PATH = ""
+	lib_opengl.LIB_NAME = "OpenGL32"
 end
 if LINUX then
-	OPENGL_LIB_NAME = "GL"
+	lib_opengl.LIB_NAME = "GL"
 end
-build:DeclareExternalLib("OPENGL")
+build:DeclareExternalLib("OPENGL", lib_opengl, EXTERNAL_PATH)
 
 ]]--
 
@@ -90,18 +97,19 @@ build:DeclareExternalLib("OPENGL")
 -- FREEIMAGE
 --------------------------------------------------------------------
 
+local lib_freeimage = {}
 if WINDOWS then
-	FREEIMAGE_PATH       = "FreeImage"
-	FREEIMAGE_DIST_PATH  = path.join("Dist", "x64")
-	FREEIMAGE_INC_PATH = FREEIMAGE_DIST_PATH
-	FREEIMAGE_LIB_PATH = FREEIMAGE_DIST_PATH
-	FREEIMAGE_LIB_NAME = "FreeImage.lib"
-	FREEIMAGE_TOCOPY  = path.join(FREEIMAGE_LIB_PATH, "FreeImage.dll")
+	lib_freeimage.PATH       = "FreeImage"
+	lib_freeimage.DIST_PATH  = path.join("Dist", "x64")
+	lib_freeimage.INC_PATH = FREEIMAGE_DIST_PATH
+	lib_freeimage.LIB_PATH = FREEIMAGE_DIST_PATH
+	lib_freeimage.LIB_NAME = "FreeImage.lib"
+	lib_freeimage.TOCOPY  = path.join(lib_freeimage.LIB_PATH, "FreeImage.dll")
 end
 if LINUX then
-	FREEIMAGE_LIB_NAME = "freeimage"
+	lib_freeimage.LIB_NAME = "freeimage"
 end
-build:DeclareExternalLib("FREEIMAGE")
+build:DeclareExternalLib("FREEIMAGE", lib_freeimage, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- GLEW
@@ -109,17 +117,18 @@ build:DeclareExternalLib("FREEIMAGE")
 
 --[[
 
+local lib_glew = {}
 if WINDOWS then
-	GLEW_PATH     = "glew-2.2.0"
-	GLEW_INC_PATH = "include"
-	GLEW_LIB_PATH = path.join("lib", RELEASE, x64)
-	GLEW_LIB_NAME = "glew32.lib"
-	GLEW_TOCOPY  = path.join("bin", RELEASE, x64, "glew32.dll")  
+	lib_glew.PATH     = "glew-2.2.0"
+	lib_glew.INC_PATH = "include"
+	lib_glew.LIB_PATH = path.join("lib", RELEASE, x64)
+	lib_glew.LIB_NAME = "glew32.lib"
+	lib_glew.TOCOPY  = path.join("bin", RELEASE, x64, "glew32.dll")  
 end
 if LINUX then
-	GLEW_LIB_NAME = "GLEW"
+	lib_glew.LIB_NAME = "GLEW"
 end
-build:DeclareExternalLib("GLEW")
+build:DeclareExternalLib("GLEW", lib_glew, EXTERNAL_PATH)
 
 ]]--
 
@@ -127,77 +136,81 @@ build:DeclareExternalLib("GLEW")
 -- LUA
 --------------------------------------------------------------------
 
+local lib_lua = {}
 if WINDOWS then
-	LUA_PATH     = "lua-5.4.2"
-	LUA_INC_PATH = "include"
-	LUA_LIB_PATH = ""
-	LUA_LIB_NAME  = "lua54.lib"
+	lib_lua.PATH     = "lua-5.4.2"
+	lib_lua.INC_PATH = "include"
+	lib_lua.LIB_PATH = ""
+	lib_lua.LIB_NAME  = "lua54.lib"
 end
 if LINUX then
-	LUA_BASE_PATH = path.join("/","usr", "include")
-	LUA_INC_PATH = "lua5.4"
-	LUA_LIB_NAME  = "lua5.4"
+	lib_lua.BASE_PATH = path.join("/","usr", "include")
+	lib_lua.INC_PATH = "lua5.4"
+	lib_lua.LIB_NAME  = "lua5.4"
 end
-build:DeclareExternalLib("LUA")
+build:DeclareExternalLib("LUA", lib_lua, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- FREETYPE2
 --------------------------------------------------------------------
 
+local lib_freetype2 = {}
 if WINDOWS then
-	FREETYPE2_PATH = "freetype2"
-	FREETYPE2_INC_PATH = MakePathPerConfig(path.join("include", "freetype2"))
-	FREETYPE2_LIB_PATH = MakePathPerConfig("lib")
-	FREETYPE2_LIB_NAME =
+	lib_freetype2.PATH = "freetype2"
+	lib_freetype2.INC_PATH = MakePathPerConfig(path.join("include", "freetype2"))
+	lib_freetype2.LIB_PATH = MakePathPerConfig("lib")
+	lib_freetype2.LIB_NAME =
 	{
 		DEBUG = "freetyped.lib",
 		RELEASE = "freetype.lib",
 	}
 end
 if LINUX then
-	FREETYPE2_BASE_PATH = path.join("/","usr", "include")
-	FREETYPE2_INC_PATH = "freetype2"
-	FREETYPE2_LIB_NAME = "freetype"
+	lib_freetype2.BASE_PATH = path.join("/","usr", "include")
+	lib_freetype2.INC_PATH = "freetype2"
+	lib_freetype2.LIB_NAME = "freetype"
 end
-local freetype2 = build:DeclareExternalLib("FREETYPE2")
+local freetype2 = build:DeclareExternalLib("FREETYPE2", lib_freetype2, EXTERNAL_PATH)
 freetype2:DependOnLib("ZLIB")
 
 --------------------------------------------------------------------
 -- ASSIMP
 --------------------------------------------------------------------
 
+local lib_assimp = {}
 if WINDOWS then
-	ASSIMP_PATH     = "assimp"
-	ASSIMP_INC_PATH = MakePathPerConfig("include")
-	ASSIMP_LIB_PATH = MakePathPerConfig("lib")
-	ASSIMP_LIB_NAME = {
+	lib_assimp.PATH     = "assimp"
+	lib_assimp.INC_PATH = MakePathPerConfig("include")
+	lib_assimp.LIB_PATH = MakePathPerConfig("lib")
+	lib_assimp.LIB_NAME = {
 		DEBUG = "assimp-vc143-mtd.lib",
 		RELEASE = "assimp-vc143-mt.lib"
 	}
-	ASSIMP_TOCOPY   = {
+	lib_assimp.TOCOPY   = {
 		DEBUG = path.join("Debug", "bin", "assimp-vc143-mtd.dll"),
 		RELEASE = path.join("Release", "bin", "assimp-vc143-mt.dll")
 	}
 end
 if LINUX then
-	ASSIMP_BASE_PATH = path.join("/","usr", "include")
-	ASSIMP_INC_PATH = "assimp"
-	ASSIMP_LIB_NAME = "assimp"
+	lib_assimp.BASE_PATH = path.join("/","usr", "include")
+	lib_assimp.INC_PATH = "assimp"
+	lib_assimp.LIB_NAME = "assimp"
 end
-build:DeclareExternalLib("ASSIMP")
+build:DeclareExternalLib("ASSIMP", lib_assimp, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- GLSLANG
 --------------------------------------------------------------------
 
+local lib_glslang = {}
 if WINDOWS then
 
 	VULKAN_PATH = os.getenv("VULKAN_SDK")
 
-	GLSLANG_PATH = VULKAN_PATH
-	GLSLANG_INC_PATH = "include"
-	GLSLANG_LIB_PATH = "lib"
-	GLSLANG_LIB_NAME = {
+	lib_glslang.PATH = VULKAN_PATH
+	lib_glslang.INC_PATH = "include"
+	lib_glslang.LIB_PATH = "lib"
+	lib_glslang.LIB_NAME = {
 		DEBUG = {
 			"glslangd.lib",
 			"MachineIndependentd.lib",
@@ -237,82 +250,87 @@ if WINDOWS then
 	}
 end
 if LINUX then
-	GLSLANG_BASE_PATH = path.join("/","usr", "include")
-	GLSLANG_INC_PATH = "glslang"
-	--GLSLANG_LIB_NAME = {"glslang", "MachineIndependent", "OSDependent", "HLSL", "OGLCompiler", "GenericCodeGen", "SPVRemapper", "pthread"}
-    GLSLANG_LIB_NAME = {"glslang", "MachineIndependent", "OSDependent", "GenericCodeGen", "pthread"}
+	lib_glslang.BASE_PATH = path.join("/","usr", "include")
+	lib_glslang.INC_PATH = "glslang"
+	--lib_glslang.LIB_NAME = {"glslang", "MachineIndependent", "OSDependent", "HLSL", "OGLCompiler", "GenericCodeGen", "SPVRemapper", "pthread"}
+    lib_glslang.LIB_NAME = {"glslang", "MachineIndependent", "OSDependent", "GenericCodeGen", "pthread"}
 end
-build:DeclareExternalLib("GLSLANG")
+build:DeclareExternalLib("GLSLANG", lib_glslang, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- VULKAN
 --------------------------------------------------------------------
 
+local lib_vulkan = {}
 if WINDOWS then
 	VULKAN_PATH = os.getenv("VULKAN_SDK")
 
-	VULKAN_INC_PATH = "Include"
-	VULKAN_LIB_PATH = "Lib"
-	VULKAN_BIN_PATH = "Bin"
-	VULKAN_LIB_NAME = {"vulkan-1.lib"} --, "VkLayer_utils.lib"}
-	VULKAN_TOCOPY  = {
-		path.join(VULKAN_BIN_PATH, "VkLayer_api_dump.dll"),
-		path.join(VULKAN_BIN_PATH, "VkLayer_khronos_validation.dll")
+	lib_vulkan.INC_PATH = "Include"
+	lib_vulkan.LIB_PATH = "Lib"
+	lib_vulkan.BIN_PATH = "Bin"
+	lib_vulkan.LIB_NAME = {"vulkan-1.lib"} --, "VkLayer_utils.lib"}
+	lib_vulkan.TOCOPY  = {
+		path.join(lib_vulkan.BIN_PATH, "VkLayer_api_dump.dll"),
+		path.join(lib_vulkan.BIN_PATH, "VkLayer_khronos_validation.dll")
 	} 
 end
 if LINUX then
-	VULKAN_BASE_PATH = path.join("/","usr", "include")
-	VULKAN_INC_PATH = "vulkan"
-	VULKAN_LIB_NAME = "vulkan"
+	lib_vulkan.BASE_PATH = path.join("/","usr", "include")
+	lib_vulkan.INC_PATH = "vulkan"
+	lib_vulkan.LIB_NAME = "vulkan"
 end
-build:DeclareExternalLib("VULKAN")
+build:DeclareExternalLib("VULKAN", lib_vulkan, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- ZLIB
 --------------------------------------------------------------------
 
+local lib_zlib = {}
 if WINDOWS then
-	ZLIB_PATH     = "zlib-1.3"
-	ZLIB_INC_PATH = MakePathPerConfig("include")
-	ZLIB_LIB_PATH = MakePathPerConfig("lib")
-	ZLIB_LIB_NAME = {
+	lib_zlib.PATH     = "zlib-1.3"
+	lib_zlib.INC_PATH = MakePathPerConfig("include")
+	lib_zlib.LIB_PATH = MakePathPerConfig("lib")
+	lib_zlib.LIB_NAME = {
 		DEBUG = "zlibstaticd.lib",
 		RELEASE = "zlibstatic.lib"
 	}
 end
 if LINUX then
-	ZLIB_BASE_PATH = path.join("/","usr", "include")
-	ZLIB_INC_PATH = "zlib"
-	ZLIB_LIB_NAME = "z"
+	lib_zlib.BASE_PATH = path.join("/","usr", "include")
+	lib_zlib.INC_PATH = "zlib"
+	lib_zlib.LIB_NAME = "z"
 end
-build:DeclareExternalLib("ZLIB")
+build:DeclareExternalLib("ZLIB", lib_zlib, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- BOOST
 --------------------------------------------------------------------
 
+local lib_boost = {}
 if WINDOWS then
-	BOOST_PATH     = "boost_1_88_0"
-	BOOST_INC_PATH = path.join("include", "boost-1_88")
-	BOOST_LIB_PATH = "lib"
+	lib_boost.PATH     = "boost_1_88_0"
+	lib_boost.INC_PATH = path.join("include", "boost-1_88")
+	lib_boost.LIB_PATH = "lib"
 end
 if LINUX then
-    BOOST_LIB_NAME = {"boost_thread", "boost_chrono", "boost_atomic", "boost_filesystem", "boost_timer", "boost_program_options", "boost_log"}
+    lib_boost.LIB_NAME = {"boost_thread", "boost_chrono", "boost_atomic", "boost_filesystem", "boost_timer", "boost_program_options", "boost_log"}
 end
 
-build:DeclareExternalLib("BOOST")
+build:DeclareExternalLib("BOOST", lib_boost, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- VISUAL STUDIO REDISTRIBUABLE
 --------------------------------------------------------------------
 
+local lib_msvc = {}
 if WINDOWS then
-	MSVC_PATH = "MSVC_Redist"  
-	MSVC_BASELIB_PATH = "14.23.27820"
-	MSVC_LIB_PATH_X64_RELEASE = path.join(MSVC_BASELIB_PATH, "x64", "Microsoft.VC142.CRT") 
-	MSVC_LIB_PATH_X64_DEBUG = path.join(MSVC_BASELIB_PATH, "debug_nonredist", "x64", "Microsoft.VC142.DebugCRT") 
+	lib_msvc.PATH = "MSVC_Redist"  
+	lib_msvc.BASELIB_PATH = "14.23.27820"
+	
+	local MSVC_LIB_PATH_X64_RELEASE = path.join(lib_msvc.BASELIB_PATH, "x64", "Microsoft.VC142.CRT") 
+	local MSVC_LIB_PATH_X64_DEBUG = path.join(lib_msvc.BASELIB_PATH, "debug_nonredist", "x64", "Microsoft.VC142.DebugCRT") 
 
-	MSVC_DLL_DEBUG = {
+	local MSVC_DLL_DEBUG = {
 		"concrt140d.dll",
 		"msvcp140d.dll",
 		"msvcp140_1d.dll",
@@ -323,7 +341,7 @@ if WINDOWS then
 		"vcruntime140_1d.dll" -- not for x32, but copy should be ignored
 	}
 
-	MSVC_DLL_RELEASE = {
+	local MSVC_DLL_RELEASE = {
 		"concrt140.dll",
 		"msvcp140.dll",
 		"msvcp140_1.dll",
@@ -334,7 +352,7 @@ if WINDOWS then
 		"vcruntime140_1.dll"
 	}
 
-	function GenerateMSVCDLLs(base_path, dlls)
+	local function GenerateMSVCDLLs(base_path, dlls)
 
 	  local result = {}
 	  for k, v in ipairs(dlls) do
@@ -343,31 +361,32 @@ if WINDOWS then
 	  return result
 	end
 
-	MSVC_TOCOPY  = {
+	lib_msvc.TOCOPY  = {
 	   DEBUG = GenerateMSVCDLLs(MSVC_LIB_PATH_X64_DEBUG, MSVC_DLL_DEBUG),
 	   RELEASE = GenerateMSVCDLLs(MSVC_LIB_PATH_X64_RELEASE, MSVC_DLL_RELEASE)
 	}
-	build:DeclareExternalLib("MSVC")
+	build:DeclareExternalLib("MSVC", lib_msvc, EXTERNAL_PATH)
 end
 
 --------------------------------------------------------------------
 -- IRRKLANG
 --------------------------------------------------------------------
 
+local lib_irrklang = {}
 if WINDOWS then
-	IRRKLANG_PATH = "irrKlang-64bit-1.6.0"
-	IRRKLANG_INC_PATH = "include"
-	IRRKLANG_LIB_PATH = path.join("lib", "Winx64-visualStudio")
-	IRRKLANG_LIB_NAME = "irrKlang.lib"
-	IRRKLANG_TOCOPY  = path.join("bin", "winx64-visualStudio" , "irrKlang.dll")  
+	lib_irrklang.PATH = "irrKlang-64bit-1.6.0"
+	lib_irrklang.INC_PATH = "include"
+	lib_irrklang.LIB_PATH = path.join("lib", "Winx64-visualStudio")
+	lib_irrklang.LIB_NAME = "irrKlang.lib"
+	lib_irrklang.TOCOPY  = path.join("bin", "winx64-visualStudio" , "irrKlang.dll")  
 end
 if LINUX then
-	IRRKLANG_PATH = "irrKlang-64bit-1.6.0"
-	IRRKLANG_INC_PATH = "include"
-	IRRKLANG_LINKOPTIONS = path.join(EXTERNAL_PATH, "irrKlang-64bit-1.6.0", "bin", "linux-gcc-64", "libIrrKlang.so")
+	lib_irrklang.PATH = "irrKlang-64bit-1.6.0"
+	lib_irrklang.INC_PATH = "include"
+	lib_irrklang.LINKOPTIONS = path.join(EXTERNAL_PATH, "irrKlang-64bit-1.6.0", "bin", "linux-gcc-64", "libIrrKlang.so")
 end
 
-build:DeclareExternalLib("IRRKLANG")
+build:DeclareExternalLib("IRRKLANG", lib_irrklang, EXTERNAL_PATH)
 
 --------------------------------------------------------------------
 -- IMGUI
@@ -375,21 +394,22 @@ build:DeclareExternalLib("IRRKLANG")
 
 --[[
 
+local lib_imgui = {}
 if WINDOWS then
-	IMGUI_PATH     = "imgui"
-	IMGUI_INC_PATH = MakePathPerConfig(path.join("include", "imgui"))
-	IMGUI_LIB_PATH = MakePathPerConfig("lib")
-	IMGUI_LIB_NAME = "ImGui.lib"
+	lib_imgui.PATH     = "imgui"
+	lib_imgui.INC_PATH = MakePathPerConfig(path.join("include", "imgui"))
+	lib_imgui.LIB_PATH = MakePathPerConfig("lib")
+	lib_imgui.LIB_NAME = "ImGui.lib"
 end
 
 if LINUX then
-	IMGUI_PATH     = "imgui"
-	IMGUI_INC_PATH = MakePathPerConfig(path.join("include", "imgui"))
-	IMGUI_LIB_PATH = MakePathPerConfig("lib")
-	IMGUI_LIB_NAME = "ImGui"
+	lib_imgui.PATH     = "imgui"
+	lib_imgui.INC_PATH = MakePathPerConfig(path.join("include", "imgui"))
+	lib_imgui.LIB_PATH = MakePathPerConfig("lib")
+	lib_imgui.LIB_NAME = "ImGui"
 end
 
-build:DeclareExternalLib("IMGUI")
+build:DeclareExternalLib("IMGUI", lib_imgui, EXTERNAL_PATH)
 
 ]]--
 
@@ -399,20 +419,21 @@ build:DeclareExternalLib("IMGUI")
 
 --[[
 
+local lib_implot = {}
 if WINDOWS then
-	IMPLOT_PATH     = "implot"
-	IMPLOT_INC_PATH = MakePathPerConfig(path.join("include", "implot"))
-	IMPLOT_LIB_PATH = MakePathPerConfig("lib")
-	IMPLOT_LIB_NAME = "ImPlot.lib"
+	lib_implot.PATH     = "implot"
+	lib_implot.INC_PATH = MakePathPerConfig(path.join("include", "implot"))
+	lib_implot.LIB_PATH = MakePathPerConfig("lib")
+	lib_implot.LIB_NAME = "ImPlot.lib"
 end
 
 if LINUX then
-	IMPLOT_PATH     = "implot"
-	IMPLOT_INC_PATH = MakePathPerConfig(path.join("include", "implot"))
-	IMPLOT_LIB_PATH = MakePathPerConfig("lib")
-	IMPLOT_LIB_NAME = "ImPlot"
+	lib_implot.PATH     = "implot"
+	lib_implot.INC_PATH = MakePathPerConfig(path.join("include", "implot"))
+	lib_implot.LIB_PATH = MakePathPerConfig("lib")
+	lib_implot.LIB_NAME = "ImPlot"
 end
 
-build:DeclareExternalLib("IMPLOT")
+build:DeclareExternalLib("IMPLOT", lib_implot, EXTERNAL_PATH)
 
 ]]--
