@@ -279,7 +279,7 @@ if LINUX then
 	lib_vulkan.INC_PATH = "vulkan"
 	lib_vulkan.LIB_NAME = "vulkan"
 end
-build:DeclareExternalLib("VULKAN", lib_vulkan, EXTERNAL_PATH)
+build:DeclareExternalLib("VULKAN", lib_vulkan, VULKAN_PATH)
 
 --------------------------------------------------------------------
 -- ZLIB
