@@ -1,5 +1,5 @@
 -- =============================================================================
--- ROOT_PATH/code/external
+-- Khaos/code/external
 -- =============================================================================
 
 local EXTERNAL_PATH = path.join(ROOT_PATH, "code", "external", "build")
