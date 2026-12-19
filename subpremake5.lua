@@ -97,8 +97,8 @@ local lib_freeimage = {}
 if WINDOWS then
 	lib_freeimage.PATH       = "FreeImage"
 	lib_freeimage.DIST_PATH  = path.join("Dist", "x64")
-	lib_freeimage.INC_PATH = FREEIMAGE_DIST_PATH
-	lib_freeimage.LIB_PATH = FREEIMAGE_DIST_PATH
+	lib_freeimage.INC_PATH = lib_freeimage.DIST_PATH
+	lib_freeimage.LIB_PATH = lib_freeimage.DIST_PATH
 	lib_freeimage.LIB_NAME = "FreeImage.lib"
 	lib_freeimage.TOCOPY  = path.join(lib_freeimage.LIB_PATH, "FreeImage.dll")
 end
