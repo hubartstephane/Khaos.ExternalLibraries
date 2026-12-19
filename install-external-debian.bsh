@@ -65,14 +65,12 @@ rm -fr $EXTERNAL_PATH/irrKlang-64bit-1.6.0
 unzip $IRRKLANG -d $EXTERNAL_PATH
 
 # install some libraries
-for LIBRARY in imgui implot
-do
-
-	Title "Install $LIBRARY"
-	rm -fr $EXTERNAL_PATH/$LIBRARY
-	BuildCMakeLibrary $LIBRARY
-
-done
+#for LIBRARY in imgui implot
+#do
+#	Title "Install $LIBRARY"
+#	rm -fr $EXTERNAL_PATH/$LIBRARY
+#	BuildCMakeLibrary $LIBRARY
+#done
 			
 # Final Clean
 if [ $FINAL_CLEAN -gt 0 ] ; then

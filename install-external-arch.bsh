@@ -60,13 +60,12 @@ rm -fr $BASE_BUILD_PATH
 mkdir -p $BASE_BUILD_PATH
 
 			# install some libraries
-for LIBRARY in imgui implot
-do
-	Title "Install $LIBRARY"
-	rm -fr $EXTERNAL_PATH/$LIBRARY
-	BuildCMakeLibrary $LIBRARY
-
-done
+#for LIBRARY in imgui implot
+#do
+#	Title "Install $LIBRARY"
+#	rm -fr $EXTERNAL_PATH/$LIBRARY
+#	BuildCMakeLibrary $LIBRARY
+#done
 
 # install IRRKLANG
 Title "Install Irrklang"
