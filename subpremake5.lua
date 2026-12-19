@@ -78,8 +78,6 @@ build:DeclareExternalLib("GLFW", lib_glfw, EXTERNAL_PATH)
 -- OPENGL
 --------------------------------------------------------------------
 
---[[
-
 local lib_opengl = {}
 if WINDOWS then
 	lib_opengl.PATH = "openGL"
@@ -90,8 +88,6 @@ if LINUX then
 	lib_opengl.LIB_NAME = "GL"
 end
 build:DeclareExternalLib("OPENGL", lib_opengl, EXTERNAL_PATH)
-
-]]--
 
 --------------------------------------------------------------------
 -- FREEIMAGE
@@ -115,8 +111,6 @@ build:DeclareExternalLib("FREEIMAGE", lib_freeimage, EXTERNAL_PATH)
 -- GLEW
 --------------------------------------------------------------------
 
---[[
-
 local lib_glew = {}
 if WINDOWS then
 	lib_glew.PATH     = "glew-2.2.0"
@@ -129,8 +123,6 @@ if LINUX then
 	lib_glew.LIB_NAME = "GLEW"
 end
 build:DeclareExternalLib("GLEW", lib_glew, EXTERNAL_PATH)
-
-]]--
 
 --------------------------------------------------------------------
 -- LUA

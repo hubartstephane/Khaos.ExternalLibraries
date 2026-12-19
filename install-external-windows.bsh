@@ -40,9 +40,7 @@ if [ $UNZIP_FILES -gt 0 ] ; then
 
 	Title "Unzip Files"
 
-	#for FILE in FreeImage glew-2.2.0 irrKlang-64bit-1.6.0 lua-5.4.2 MSVC_Redist
-
-	for FILE in FreeImage irrKlang-64bit-1.6.0 lua-5.4.2 MSVC_Redist
+	for FILE in FreeImage glew-2.2.0 irrKlang-64bit-1.6.0 lua-5.4.2 MSVC_Redist
 	do
 		rm -fr $EXTERNAL_PATH/$FILE
 	done
@@ -52,8 +50,7 @@ if [ $UNZIP_FILES -gt 0 ] ; then
 	unzip $INSTALLATION_PATH/lua-5.4.2_Win64_vc16_lib.zip -d $BASE_INSTALL_PATH/lua-5.4.2
 	unzip $INSTALLATION_PATH/MSVC_Redist.zip -d $BASE_INSTALL_PATH
 
-
-	#unzip $INSTALLATION_PATH/glew-2.2.0-win32.zip -d $BASE_INSTALL_PATH
+	unzip $INSTALLATION_PATH/glew-2.2.0-win32.zip -d $BASE_INSTALL_PATH
 	
 fi
 
